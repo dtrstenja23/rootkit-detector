@@ -41,7 +41,7 @@ int check_ld_preload(void);
 
 #define EXT_TIMEOUT_DEFAULT 900
 
-int run_aggregator(const char *logdir, int timeout_sec);
+void run_aggregator(const char *logdir, int timeout_sec);
 int ext_rkhunter_propupd(void);
 
 #endif

@@ -16,14 +16,13 @@
 #include <time.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#include <sys/types.h>
 #include <sys/wait.h>
 #include "rkd.h"
 
 /* ne oslanja se na PATH */
 static int find_tool(const char *name, char *out, size_t n) {
     static const char *dirs[] = {
-        "/usr/sbin", "/usr/bin", "/sbin", "/bin", "/usr/local/sbin", "/usr/local/bin", NULL
+        "/usr/sbin", "/usr/bin", "/usr/local/sbin", "/usr/local/bin", NULL
     };
     for (int i = 0; dirs[i]; i++) {
         int w = snprintf(out, n, "%s/%s", dirs[i], name);
@@ -39,7 +38,7 @@ typedef struct {
     int has;
     int skipping;
     strset_t seen;       /* unhide isti PID prijavi u vise testova */
-    int count, alerts;
+    int count;
     int config_error;
 } parse_ctx;
 
@@ -47,7 +46,6 @@ static void ctx_flush(parse_ctx *c) {
     if (!c->has) return;
     report_finding(c->psev, c->module, "%s", c->pend);
     c->count++;
-    if (c->psev == SEV_ALERT) c->alerts++;
     c->has = 0;
 }
 
@@ -293,7 +291,7 @@ static void config_hint(const char *name) {
     report_set_status("greska");
 }
 
-static int run_one(const struct ext_tool *t, const char *logdir, int timeout_sec) {
+static void run_one(const struct ext_tool *t, const char *logdir, int timeout_sec) {
     report_begin(t->name, t->desc);
 
     char bin[PATH_MAX];
@@ -301,7 +299,7 @@ static int run_one(const struct ext_tool *t, const char *logdir, int timeout_sec
         report_finding(SEV_INFO, t->name, "%s nije instaliran (sudo apt install %s) - preskacem",
                        t->name, t->pkg);
         report_set_status("nedostupan");
-        return 0;
+        return;
     }
 
     char *argv[12];
@@ -329,28 +327,25 @@ static int run_one(const struct ext_tool *t, const char *logdir, int timeout_sec
         report_finding(SEV_WARN, t->name, "%s prekinut nakon %d s (nalazi do tog trenutka su gore) "
                        "- povecaj --ext-timeout", t->name, timeout_sec);
         report_set_status("timeout");
-        return c.alerts;
+        return;
     }
     if (st < 0 || st == 126 || st == 127) {
         report_finding(SEV_WARN, t->name, "%s se nije mogao pokrenuti (izlazni kod %d)", t->name, st);
         report_set_status("greska");
-        return c.alerts;
+        return;
     }
     if (c.config_error) config_hint(t->name);
     if (c.count == 0) report_clean(t->name);
-    return c.alerts;
 }
 
-int run_aggregator(const char *logdir, int timeout_sec) {
+void run_aggregator(const char *logdir, int timeout_sec) {
     if (timeout_sec <= 0) timeout_sec = EXT_TIMEOUT_DEFAULT;
     if (logdir && mkdir(logdir, 0755) != 0 && errno != EEXIST) {
         fprintf(stderr, "[!] ne mogu stvoriti %s - sirovi izlazi alata se nece spremati\n", logdir);
         logdir = NULL;
     }
-    int alerts = 0;
     for (size_t i = 0; i < sizeof TOOLS / sizeof TOOLS[0]; i++)
-        alerts += run_one(&TOOLS[i], logdir, timeout_sec);
-    return alerts;
+        run_one(&TOOLS[i], logdir, timeout_sec);
 }
 
 int ext_rkhunter_propupd(void) {

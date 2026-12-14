@@ -8,18 +8,16 @@
 #include <openssl/evp.h>
 #include "rkd.h"
 
+/* Mint ima merged /usr (/bin -> /usr/bin); lsmod/insmod/modprobe su poveznice na kmod */
 static const char *WATCH[] = {
-    "/usr/bin/ps", "/bin/ps", "/usr/bin/top", "/bin/top", "/usr/bin/pstree",
-    "/usr/bin/pgrep", "/usr/bin/kill", "/bin/kill", "/usr/bin/w", "/usr/bin/who",
-    "/usr/bin/lsof",
-    "/usr/bin/ls", "/bin/ls", "/usr/bin/find", "/bin/find", "/usr/bin/du",
-    "/usr/bin/stat", "/usr/bin/cat", "/bin/cat", "/usr/bin/grep",
-    "/usr/bin/netstat", "/bin/netstat", "/usr/bin/ss", "/usr/sbin/ss", "/bin/ss",
-    "/usr/sbin/ip", "/usr/bin/ip", "/usr/sbin/ifconfig",
-    "/usr/bin/kmod", "/usr/sbin/lsmod", "/sbin/lsmod", "/usr/bin/lsmod",
-    "/usr/sbin/insmod", "/usr/sbin/modprobe", "/usr/bin/dmesg",
-    "/usr/bin/login", "/bin/login", "/usr/sbin/sshd", "/usr/bin/sudo", "/usr/bin/su",
-    "/usr/bin/passwd", "/usr/bin/bash", "/bin/bash",
+    "/usr/bin/ps", "/usr/bin/top", "/usr/bin/pstree", "/usr/bin/pgrep", "/usr/bin/kill",
+    "/usr/bin/w", "/usr/bin/who", "/usr/bin/lsof",
+    "/usr/bin/ls", "/usr/bin/find", "/usr/bin/du", "/usr/bin/stat", "/usr/bin/cat",
+    "/usr/bin/grep",
+    "/usr/bin/netstat", "/usr/bin/ss", "/usr/bin/ip", "/usr/sbin/ip", "/usr/sbin/ifconfig",
+    "/usr/bin/kmod", "/usr/bin/dmesg",
+    "/usr/bin/login", "/usr/sbin/sshd", "/usr/bin/sudo", "/usr/bin/su", "/usr/bin/passwd",
+    "/usr/bin/bash",
     "/usr/lib/x86_64-linux-gnu/libc.so.6",
     "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
     NULL
@@ -65,7 +63,7 @@ int integrity_baseline(const char *outfile) {
     for (int i = 0; WATCH[i]; i++) {
         char real[PATH_MAX], hex[65];
         if (!realpath(WATCH[i], real)) continue;
-        if (!strset_add(&seen, real)) continue;   /* merged /usr: /bin -> /usr/bin */
+        if (!strset_add(&seen, real)) continue;   /* isti file pod dva imena */
         if (sha256_file(WATCH[i], hex) == 0) {
             fprintf(out, "%s  %s\n", hex, WATCH[i]);
             count++;

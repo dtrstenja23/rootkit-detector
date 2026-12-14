@@ -77,31 +77,6 @@ Svaki `results/<oznaka>/` sadrži sljedeće datoteke:
 - `logs/*.log`
 - `system.txt`
 
-## Testiranje
-
-```bash
-# čisto stanje (lažni pozitivi)
-sudo ./rkd baseline rkd-baseline.txt --ext
-touch /tmp/diamorphine_secret_test /tmp/rkd_hidden_demo
-sudo ./scripts/eval_run.sh clean
-
-# Diamorphine
-sudo insmod diamorphine.ko
-sleep 300 & kill -31 $!
-sync
-sudo ./scripts/eval_run.sh diamorphine
-#  M1: skriveni PID | M2 B<->C: KERNEL hook | M3: ALERT 'diamorphine' + taint WARN
-
-# userland hook (sudo briše LD_PRELOAD, zato sudo env)
-sudo env LD_PRELOAD=$PWD/tests/hide_readdir.so ./rkd scan --dir /tmp --no-proc --no-modules
-#  M2 A<->B: USERLAND hook | ld_preload: WARN
-
-# perzistencija (samo na snapshotu!)
-echo "$PWD/tests/hide_readdir.so" | sudo tee /etc/ld.so.preload
-sudo ./rkd scan --dir /tmp --no-proc --no-modules     # ld_preload: ALERT
-sudo rm /etc/ld.so.preload
-```
-
 > Rootkite pokretati samo u VM-i bez interneta, sa snapshotom čistog stanja.
 
 ## Struktura

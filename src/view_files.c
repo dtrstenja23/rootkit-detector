@@ -11,7 +11,6 @@
 #include <unistd.h>
 #include <dirent.h>
 #include <sys/stat.h>
-#include <sys/types.h>
 #include <sys/wait.h>
 #include <sys/sysmacros.h>
 #include <sys/syscall.h>
@@ -209,8 +208,6 @@ static int debugfs_list(const char *dev, const char *relpath, strset_t *out) {
         close(pfd[1]);
         char *argv[] = { (char *)"debugfs", (char *)"-c", (char *)"-R", req, (char *)dev, NULL };
         execv("/usr/sbin/debugfs", argv);
-        execv("/sbin/debugfs", argv);
-        execvp("debugfs", argv);
         _exit(127);
     }
 
