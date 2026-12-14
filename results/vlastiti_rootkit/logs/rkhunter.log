@@ -1,0 +1,23 @@
+Warning: Found preloaded shared library: /home/dado/rootkit-detector/rootkittest/treci_pokusaj/rk.so
+Warning: The command '/usr/bin/lwp-request' has been replaced by a script: /usr/bin/lwp-request: Perl script text executable
+Warning: The following suspicious (large) shared memory segments have been found:
+         Process: /usr/libexec/csd-background    PID: 1476    Owner: dado    Size: 32MB (configured size allowed: 1.0MB)
+         Process: /usr/bin/cinnamon    PID: 1645    Owner: dado    Size: 4.1MB (configured size allowed: 1.0MB)
+         Process: /usr/bin/cinnamon    PID: 1645    Owner: dado    Size: 4.1MB (configured size allowed: 1.0MB)
+         Process: /usr/bin/nemo-desktop    PID: 1710    Owner: dado    Size: 1.0MB (configured size allowed: 1.0MB)
+         Process: /usr/bin/cinnamon    PID: 1645    Owner: dado    Size: 3.8MB (configured size allowed: 1.0MB)
+         Process: /usr/libexec/gnome-terminal-server    PID: 1978    Owner: dado    Size: 4.0MB (configured size allowed: 1.0MB)
+         Process: /usr/bin/xed    PID: 2091    Owner: dado    Size: 16MB (configured size allowed: 1.0MB)
+         Process: /usr/bin/cinnamon    PID: 1645    Owner: dado    Size: 1.6MB (configured size allowed: 1.0MB)
+         Process: /usr/lib/firefox/firefox-bin    PID: 2157    Owner: dado    Size: 3.6MB (configured size allowed: 1.0MB)
+         Process: /usr/lib/firefox/firefox-bin    PID: 2157    Owner: dado    Size: 3.6MB (configured size allowed: 1.0MB)
+         Process: /usr/bin/cinnamon    PID: 1645    Owner: dado    Size: 3.8MB (configured size allowed: 1.0MB)
+         Process: /usr/bin/cinnamon    PID: 1645    Owner: dado    Size: 3.8MB (configured size allowed: 1.0MB)
+Signal 17 (CHLD) caught by ps (4.0.4).
+/usr/bin/ps:src/ps/display.c:75: please report this bug
+Signal 17 (CHLD) caught by ps (4.0.4).
+/usr/bin/ps:src/ps/display.c:75: please report this bug
+Signal 17 (CHLD) caught by ps (4.0.4).
+/usr/bin/ps:src/ps/display.c:75: please report this bug
+Warning: Hidden file found: /etc/.resolv.conf.systemd-resolved.bak: ASCII text
+Warning: Hidden file found: /etc/.updated: ASCII text
