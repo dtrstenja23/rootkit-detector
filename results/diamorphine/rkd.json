@@ -1,0 +1,161 @@
+{
+  "tool": "rkd",
+  "version": "1.0",
+  "label": "diamorphine",
+  "timestamp": "2026-12-14T14:44:47Z",
+  "hostname": "dado-VirtualBox",
+  "kernel": "6.14.0-37-generic",
+  "summary": {
+    "alerts": 7,
+    "warns": 15,
+    "by_source": [
+      {"source": "view_proc", "status": "izvrseno", "alerts": 1, "warns": 0, "infos": 0},
+      {"source": "view_files", "status": "izvrseno", "alerts": 1, "warns": 0, "infos": 2},
+      {"source": "ld_preload", "status": "izvrseno", "alerts": 0, "warns": 0, "infos": 0},
+      {"source": "view_modules", "status": "izvrseno", "alerts": 1, "warns": 2, "infos": 0},
+      {"source": "integrity", "status": "izvrseno", "alerts": 0, "warns": 0, "infos": 0},
+      {"source": "chkrootkit", "status": "izvrseno", "alerts": 3, "warns": 9, "infos": 0},
+      {"source": "rkhunter", "status": "izvrseno", "alerts": 0, "warns": 4, "infos": 0},
+      {"source": "unhide", "status": "izvrseno", "alerts": 1, "warns": 0, "infos": 0}
+    ]
+  },
+  "sections": [
+    {
+      "source": "view_proc",
+      "description": "unakrsni pogled na procese (/proc vs brute-force kill)",
+      "status": "izvrseno",
+      "alerts": 1, "warns": 0, "infos": 0,
+      "findings": [
+        {"severity": "ALERT", "message": "ziv PID 2127 (sleep) ne pojavljuje se u /proc listi => skriven"}
+      ]
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 1, "warns": 0, "infos": 0,
+      "findings": [
+        {"severity": "ALERT", "message": "'/tmp/diamorphine_secret_test' postoji na disku (sirovi ext4) ali ga jezgra (getdents64) ne vraca => KERNEL hook (LKM rootkit); lstat() ga i dalje vidi"}
+      ]
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 1,
+      "findings": [
+        {"severity": "INFO", "message": "izvor C preskocen: /dev je na 'devtmpfs' (nije ext2/3/4) - vrijedi samo A<->B"}
+      ]
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 1,
+      "findings": [
+        {"severity": "INFO", "message": "izvor C preskocen: /dev/shm je na 'tmpfs' (nije ext2/3/4) - vrijedi samo A<->B"}
+      ]
+    },
+    {
+      "source": "ld_preload",
+      "description": "userland perzistencija (/etc/ld.so.preload, LD_PRELOAD)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "view_modules",
+      "description": "skriveni kernel moduli (/proc/modules vs /sys/module, taint, kmsg)",
+      "status": "izvrseno",
+      "alerts": 1, "warns": 2, "infos": 0,
+      "findings": [
+        {"severity": "ALERT", "message": "modul 'diamorphine' je u /sys/module ali ne u /proc/modules => skriven iz lsmod"},
+        {"severity": "WARN", "message": "jezgra je oznacena 'O' (modul izvan stabla jezgre (out-of-tree)), a nijedan modul u /proc/modules nema tu oznaku => skriven modul ili modul uklonjen rmmod-om"},
+        {"severity": "WARN", "message": "jezgra je oznacena 'E' (nepotpisan modul), a nijedan modul u /proc/modules nema tu oznaku => skriven modul ili modul uklonjen rmmod-om"}
+      ]
+    },
+    {
+      "source": "integrity",
+      "description": "usporedba s baseline SHA-256 otiscima",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "chkrootkit",
+      "description": "chkrootkit -q (potpisi rootkita, chkproc/lkm)",
+      "status": "izvrseno",
+      "alerts": 3, "warns": 9, "infos": 0,
+      "findings": [
+        {"severity": "WARN", "message": "WARNING: The following suspicious files and directories were found:"},
+        {"severity": "WARN", "message": "/usr/lib/ruby/vendor_ruby/rubygems/ssl_certs/.document"},
+        {"severity": "WARN", "message": "/usr/lib/ruby/vendor_ruby/rubygems/optparse/.document"},
+        {"severity": "WARN", "message": "/usr/lib/ruby/vendor_ruby/rubygems/tsort/.document"},
+        {"severity": "WARN", "message": "/usr/lib/python3/dist-packages/tldextract/.tld_set_snapshot"},
+        {"severity": "WARN", "message": "/usr/lib/debug/.build-id"},
+        {"severity": "WARN", "message": "/usr/lib/debug/.dwz"},
+        {"severity": "WARN", "message": "/usr/lib/modules/6.14.0-37-generic/vdso/.build-id"},
+        {"severity": "WARN", "message": "/usr/lib/libreoffice/share/.registry"},
+        {"severity": "ALERT", "message": "WARNING: chkproc: Possible LKM Trojan installed:"},
+        {"severity": "ALERT", "message": "You have     1 process hidden for readdir command"},
+        {"severity": "ALERT", "message": "You have     1 process hidden for ps command"}
+      ]
+    },
+    {
+      "source": "rkhunter",
+      "description": "rkhunter --check (potpisi, svojstva datoteka, skriveni procesi)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 4, "infos": 0,
+      "findings": [
+        {"severity": "WARN", "message": "The command '/usr/bin/lwp-request' has been replaced by a script: /usr/bin/lwp-request: Perl script text executable"},
+        {"severity": "WARN", "message": "The following suspicious (large) shared memory segments have been found: | Process: /usr/libexec/csd-background    PID: 1473    Owner: dado    Size: 32MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1657    Owner: dado    Size: 4.1MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1657    Owner: dado    Size: 4.1MB (configured size allowed: 1.0MB) | Process: /usr/bin/nemo-desktop    PID: 1714    Owner: dado    Size: 1.0MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1657    Owner: dado    Size: 3.8MB (configured size allowed: 1.0MB) | Process: /usr/libexec/gnome-terminal-server    PID: 1938    Owner: dado    Size: 4.0MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1657    Owner: dado    Size: 1.4MB (configured size allowed: 1.0MB)"},
+        {"severity": "WARN", "message": "Hidden file found: /etc/.resolv.conf.systemd-resolved.bak: ASCII text"},
+        {"severity": "WARN", "message": "Hidden file found: /etc/.updated: ASCII text"}
+      ]
+    },
+    {
+      "source": "unhide",
+      "description": "unhide sys procall (skriveni procesi)",
+      "status": "izvrseno",
+      "alerts": 1, "warns": 0, "infos": 0,
+      "findings": [
+        {"severity": "ALERT", "message": "Found HIDDEN PID: 2127 | Cmdline: \"sleep\" | Executable: \"/usr/bin/sleep\" | Command: \"sleep\" | $USER=dado | $PWD=/home/dado/rootkit-detec"}
+      ]
+    }
+  ]
+}

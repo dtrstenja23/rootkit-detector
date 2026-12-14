@@ -1,0 +1,11 @@
+Warning: The command '/usr/bin/lwp-request' has been replaced by a script: /usr/bin/lwp-request: Perl script text executable
+Warning: The following suspicious (large) shared memory segments have been found:
+         Process: /usr/libexec/csd-background    PID: 1473    Owner: dado    Size: 32MB (configured size allowed: 1.0MB)
+         Process: /usr/bin/cinnamon    PID: 1657    Owner: dado    Size: 4.1MB (configured size allowed: 1.0MB)
+         Process: /usr/bin/cinnamon    PID: 1657    Owner: dado    Size: 4.1MB (configured size allowed: 1.0MB)
+         Process: /usr/bin/nemo-desktop    PID: 1714    Owner: dado    Size: 1.0MB (configured size allowed: 1.0MB)
+         Process: /usr/bin/cinnamon    PID: 1657    Owner: dado    Size: 3.8MB (configured size allowed: 1.0MB)
+         Process: /usr/libexec/gnome-terminal-server    PID: 1938    Owner: dado    Size: 4.0MB (configured size allowed: 1.0MB)
+         Process: /usr/bin/cinnamon    PID: 1657    Owner: dado    Size: 1.4MB (configured size allowed: 1.0MB)
+Warning: Hidden file found: /etc/.resolv.conf.systemd-resolved.bak: ASCII text
+Warning: Hidden file found: /etc/.updated: ASCII text

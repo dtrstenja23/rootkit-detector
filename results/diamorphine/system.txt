@@ -1,7 +1,7 @@
 # uname -a
 Linux dado-VirtualBox 6.14.0-37-generic #37~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Nov 20 10:25:38 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
 # date -u
-Sun Dec 13 10:34:53 PM UTC 2026
+Mon Dec 14 02:29:13 PM UTC 2026
 # lsmod
 Module                  Size  Used by
 mptcp_diag             12288  0
@@ -16,26 +16,26 @@ netlink_diag           12288  0
 snd_seq_dummy          12288  0
 snd_hrtimer            12288  1
 qrtr                   53248  2
-binfmt_misc            24576  1
 snd_intel8x0           53248  1
 snd_ac97_codec        196608  1 snd_intel8x0
 ac97_bus               12288  1 snd_ac97_codec
-nls_iso8859_1          12288  1
 snd_pcm               192512  2 snd_intel8x0,snd_ac97_codec
 snd_seq_midi           24576  0
 snd_seq_midi_event     16384  1 snd_seq_midi
 snd_rawmidi            57344  1 snd_seq_midi
+binfmt_misc            24576  1
 snd_seq               122880  9 snd_seq_midi,snd_seq_midi_event,snd_seq_dummy
-snd_seq_device         16384  3 snd_seq,snd_seq_midi,snd_rawmidi
-snd_timer              53248  3 snd_seq,snd_hrtimer,snd_pcm
 intel_rapl_msr         20480  0
 intel_rapl_common      53248  1 intel_rapl_msr
-joydev                 32768  0
-snd                   143360  11 snd_seq,snd_seq_device,snd_intel8x0,snd_timer,snd_ac97_codec,snd_pcm,snd_rawmidi
+snd_seq_device         16384  3 snd_seq,snd_seq_midi,snd_rawmidi
+nls_iso8859_1          12288  1
+snd_timer              53248  3 snd_seq,snd_hrtimer,snd_pcm
 i2c_piix4              32768  0
+snd                   143360  11 snd_seq,snd_seq_device,snd_intel8x0,snd_timer,snd_ac97_codec,snd_pcm,snd_rawmidi
 vboxguest              57344  0
-soundcore              16384  1 snd
 i2c_smbus              20480  1 i2c_piix4
+soundcore              16384  1 snd
+joydev                 32768  0
 input_leds             12288  0
 mac_hid                12288  0
 serio_raw              20480  0
@@ -73,19 +73,19 @@ dm_region_hash         24576  1 dm_mirror
 dm_log                 20480  2 dm_region_hash,dm_mirror
 hid_generic            12288  0
 usbhid                 77824  0
-psmouse               217088  0
-polyval_generic        12288  0
-hid                   262144  2 usbhid,hid_generic
 ahci                   49152  2
+hid                   262144  2 usbhid,hid_generic
+psmouse               217088  0
+vga16fb                32768  0
+polyval_generic        12288  0
+libahci                53248  1 ahci
+vgastate               20480  1 vga16fb
 ghash_clmulni_intel    16384  0
 sha256_ssse3           32768  0
-vga16fb                32768  0
-sha1_ssse3             32768  0
-vgastate               20480  1 vga16fb
-e1000                 180224  0
-libahci                53248  1 ahci
-video                  77824  0
 pata_acpi              12288  0
+sha1_ssse3             32768  0
+e1000                 180224  0
+video                  77824  0
 wmi                    28672  1 video
 aesni_intel           122880  0
 crypto_simd            16384  1 aesni_intel

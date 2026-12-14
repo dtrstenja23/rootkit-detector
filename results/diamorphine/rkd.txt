@@ -1,8 +1,8 @@
 rkd 1.0 - rootkit detektor (unakrsni pogled + integritet + agregator) | projekt SIS
 
 === [view_proc] unakrsni pogled na procese (/proc vs brute-force kill) ===
-  [ALERT] (view_proc) ziv PID 44340 (sleep) ne pojavljuje se u /proc listi => skriven
-  provjereno PID-ova: 4194303, preskoceno niti: 343, prolaznih procesa: 0
+  [ALERT] (view_proc) ziv PID 2127 (sleep) ne pojavljuje se u /proc listi => skriven
+  provjereno PID-ova: 4194303, preskoceno niti: 314, prolaznih procesa: 0
 
 === [view_files] unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4) ===
   direktorij: /
@@ -11,7 +11,7 @@ rkd 1.0 - rootkit detektor (unakrsni pogled + integritet + agregator) | projekt 
 
 === [view_files] unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4) ===
   direktorij: /tmp
-  izvor C: /dev/sda3 (ext4), putanja na FS-u: /tmp, 20 unosa
+  izvor C: /dev/sda3 (ext4), putanja na FS-u: /tmp, 19 unosa
   [ALERT] (view_files) '/tmp/diamorphine_secret_test' postoji na disku (sirovi ext4) ali ga jezgra (getdents64) ne vraca => KERNEL hook (LKM rootkit); lstat() ga i dalje vidi
 
 === [view_files] unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4) ===
@@ -57,7 +57,7 @@ rkd 1.0 - rootkit detektor (unakrsni pogled + integritet + agregator) | projekt 
   [OK] integrity: nista sumnjivo.
 
 === [chkrootkit] chkrootkit -q (potpisi rootkita, chkproc/lkm) ===
-  pokrecem /usr/sbin/chkrootkit (moze potrajati, najvise 900 s) - sirovi izlaz: results/diamorphine/logs/chkrootkit.log
+  pokrecem /usr/sbin/chkrootkit (moze potrajati, najvise 1800 s) - sirovi izlaz: results/diamorphine/logs/chkrootkit.log
   [WARN] (chkrootkit) WARNING: The following suspicious files and directories were found:
   [WARN] (chkrootkit) /usr/lib/ruby/vendor_ruby/rubygems/ssl_certs/.document
   [WARN] (chkrootkit) /usr/lib/ruby/vendor_ruby/rubygems/optparse/.document
@@ -72,4 +72,30 @@ rkd 1.0 - rootkit detektor (unakrsni pogled + integritet + agregator) | projekt 
   [ALERT] (chkrootkit) You have     1 process hidden for ps command
 
 === [rkhunter] rkhunter --check (potpisi, svojstva datoteka, skriveni procesi) ===
-  pokrecem /usr/bin/rkhunter (moze potrajati, najvise 900 s) - sirovi izlaz: results/diamorphine/logs/rkhunter.log
+  pokrecem /usr/bin/rkhunter (moze potrajati, najvise 1800 s) - sirovi izlaz: results/diamorphine/logs/rkhunter.log
+  [WARN] (rkhunter) The command '/usr/bin/lwp-request' has been replaced by a script: /usr/bin/lwp-request: Perl script text executable
+  [WARN] (rkhunter) The following suspicious (large) shared memory segments have been found: | Process: /usr/libexec/csd-background    PID: 1473    Owner: dado    Size: 32MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1657    Owner: dado    Size: 4.1MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1657    Owner: dado    Size: 4.1MB (configured size allowed: 1.0MB) | Process: /usr/bin/nemo-desktop    PID: 1714    Owner: dado    Size: 1.0MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1657    Owner: dado    Size: 3.8MB (configured size allowed: 1.0MB) | Process: /usr/libexec/gnome-terminal-server    PID: 1938    Owner: dado    Size: 4.0MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1657    Owner: dado    Size: 1.4MB (configured size allowed: 1.0MB)
+  [WARN] (rkhunter) Hidden file found: /etc/.resolv.conf.systemd-resolved.bak: ASCII text
+  [WARN] (rkhunter) Hidden file found: /etc/.updated: ASCII text
+
+=== [unhide] unhide sys procall (skriveni procesi) ===
+  pokrecem /usr/sbin/unhide (moze potrajati, najvise 1800 s) - sirovi izlaz: results/diamorphine/logs/unhide.log
+  [ALERT] (unhide) Found HIDDEN PID: 2127 | Cmdline: "sleep" | Executable: "/usr/bin/sleep" | Command: "sleep" | $USER=dado | $PWD=/home/dado/rootkit-detec
+
+--- Sazetak ---
+  scenarij: diamorphine
+  ALERT nalaza: 7
+  WARN  nalaza: 15
+
+  izvor          status       ALERT   WARN
+  view_proc      izvrseno         1      0
+  view_files     izvrseno         1      0
+  ld_preload     izvrseno         0      0
+  view_modules   izvrseno         1      2
+  integrity      izvrseno         0      0
+  chkrootkit     izvrseno         3      9
+  rkhunter       izvrseno         0      4
+  unhide         izvrseno         1      0
+
+  Postoje pokazatelji skrivanja - potvrdi memorijskom forenzikom (Volatility).
+  JSON izvjestaj: results/diamorphine/rkd.json

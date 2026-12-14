@@ -1,0 +1,111 @@
+Unhide 20211016
+Copyright © 2010-2021 Yago Jesus & Patrick Gouin
+License GPLv3+ : GNU GPL version 3 or later
+http://www.unhide-forensics.info
+
+NOTE : This version of unhide is for systems using Linux >= 2.6 
+
+Used options: 
+[*]Searching for Hidden processes through /proc stat scanning
+
+Found HIDDEN PID: 2127
+	Cmdline: "sleep"
+	Executable: "/usr/bin/sleep"
+	Command: "sleep"
+	$USER=dado
+	$PWD=/home/dado/rootkit-detec
+
+[*]Searching for Hidden processes through /proc chdir scanning
+
+Found HIDDEN PID: 2127
+	Cmdline: "sleep"
+	Executable: "/usr/bin/sleep"
+	Command: "sleep"
+	$USER=dado
+	$PWD=/home/dado/rootkit-detec
+
+[*]Searching for Hidden processes through /proc opendir scanning
+
+Found HIDDEN PID: 2127
+	Cmdline: "sleep"
+	Executable: "/usr/bin/sleep"
+	Command: "sleep"
+	$USER=dado
+	$PWD=/home/dado/rootkit-detec
+
+[*]Searching for Hidden thread through /proc/pid/task readdir scanning
+
+[*]Searching for Hidden processes through getpriority() scanning
+
+Found HIDDEN PID: 2127
+	Cmdline: "sleep"
+	Executable: "/usr/bin/sleep"
+	Command: "sleep"
+	$USER=dado
+	$PWD=/home/dado/rootkit-detec
+
+[*]Searching for Hidden processes through getpgid() scanning
+
+Found HIDDEN PID: 2127
+	Cmdline: "sleep"
+	Executable: "/usr/bin/sleep"
+	Command: "sleep"
+	$USER=dado
+	$PWD=/home/dado/rootkit-detec
+
+[*]Searching for Hidden processes through getsid() scanning
+
+Found HIDDEN PID: 2127
+	Cmdline: "sleep"
+	Executable: "/usr/bin/sleep"
+	Command: "sleep"
+	$USER=dado
+	$PWD=/home/dado/rootkit-detec
+
+[*]Searching for Hidden processes through sched_getaffinity() scanning
+
+Found HIDDEN PID: 2127
+	Cmdline: "sleep"
+	Executable: "/usr/bin/sleep"
+	Command: "sleep"
+	$USER=dado
+	$PWD=/home/dado/rootkit-detec
+
+[*]Searching for Hidden processes through sched_getparam() scanning
+
+Found HIDDEN PID: 2127
+	Cmdline: "sleep"
+	Executable: "/usr/bin/sleep"
+	Command: "sleep"
+	$USER=dado
+	$PWD=/home/dado/rootkit-detec
+
+[*]Searching for Hidden processes through sched_getscheduler() scanning
+
+Found HIDDEN PID: 2127
+	Cmdline: "sleep"
+	Executable: "/usr/bin/sleep"
+	Command: "sleep"
+	$USER=dado
+	$PWD=/home/dado/rootkit-detec
+
+[*]Searching for Hidden processes through sched_rr_get_interval() scanning
+
+Found HIDDEN PID: 2127
+	Cmdline: "sleep"
+	Executable: "/usr/bin/sleep"
+	Command: "sleep"
+	$USER=dado
+	$PWD=/home/dado/rootkit-detec
+
+[*]Searching for Hidden processes through kill(..,0) scanning
+
+Found HIDDEN PID: 2127
+	Cmdline: "sleep"
+	Executable: "/usr/bin/sleep"
+	Command: "sleep"
+	$USER=dado
+	$PWD=/home/dado/rootkit-detec
+
+[*]Searching for Hidden processes through  comparison of results of system calls
+
