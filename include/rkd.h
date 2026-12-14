@@ -39,7 +39,7 @@ int integrity_baseline(const char *outfile);
 int integrity_verify(const char *baselinefile);
 int check_ld_preload(void);
 
-#define EXT_TIMEOUT_DEFAULT 900
+#define EXT_TIMEOUT_DEFAULT 1800
 
 void run_aggregator(const char *logdir, int timeout_sec);
 int ext_rkhunter_propupd(void);

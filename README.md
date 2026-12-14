@@ -30,7 +30,7 @@ sudo ./rkd scan --integrity rkd-baseline.txt --ext --json rkd.json --label diamo
 | `--no-raw` | M2 bez izvora C (`debugfs`) |
 | `--no-proc` / `--no-files` / `--no-modules` / `--no-preload` | preskoči provjeru |
 | `--ext` | pokreni chkrootkit, rkhunter, unhide |
-| `--ext-timeout <s>` | najdulje trajanje jednog alata (zadano 900) |
+| `--ext-timeout <s>` | najdulje trajanje jednog alata (zadano 1800) |
 | `--logdir <dir>` | sirovi izlazi alata (zadano `rkd-logs`) |
 | `--json <datoteka>` | izvještaj za evaluacijsku matricu |
 | `--label <tekst>` | oznaka scenarija |

@@ -269,8 +269,10 @@ struct ext_tool {
 static const struct ext_tool TOOLS[] = {
     { "chkrootkit", "chkrootkit", "chkrootkit -q (potpisi rootkita, chkproc/lkm)",
       { "-q", NULL }, parse_chkrootkit },
+    /* possible_rkt_strings srusi VM (kernel 6.14, VirtualBox) */
     { "rkhunter", "rkhunter", "rkhunter --check (potpisi, svojstva datoteka, skriveni procesi)",
-      { "--check", "--sk", "--nocolors", "--rwo", NULL }, parse_rkhunter },
+      { "--check", "--sk", "--nocolors", "--rwo", "--disable", "possible_rkt_strings", NULL },
+      parse_rkhunter },
     { "unhide", "unhide", "unhide sys procall (skriveni procesi)",
       { "sys", "procall", NULL }, parse_unhide },
 };
