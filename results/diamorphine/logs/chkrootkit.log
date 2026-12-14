@@ -1,0 +1,14 @@
+WARNING: The following suspicious files and directories were found:
+/usr/lib/ruby/vendor_ruby/rubygems/ssl_certs/.document
+/usr/lib/ruby/vendor_ruby/rubygems/optparse/.document
+/usr/lib/ruby/vendor_ruby/rubygems/tsort/.document
+/usr/lib/python3/dist-packages/tldextract/.tld_set_snapshot
+/usr/lib/debug/.build-id
+/usr/lib/debug/.dwz
+/usr/lib/modules/6.14.0-37-generic/vdso/.build-id
+/usr/lib/libreoffice/share/.registry
+
+WARNING: chkproc: Possible LKM Trojan installed:
+You have     1 process hidden for readdir command
+You have     1 process hidden for ps command
+

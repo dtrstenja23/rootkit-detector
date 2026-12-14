@@ -1,0 +1,72 @@
+rkd 1.0 - rootkit detektor (unakrsni pogled + integritet + agregator) | projekt SIS
+
+=== [view_proc] unakrsni pogled na procese (/proc vs brute-force kill) ===
+  provjereno PID-ova: 4194303, preskoceno niti: 339, prolaznih procesa: 0
+  [OK] view_proc: nista sumnjivo.
+
+=== [view_files] unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4) ===
+  direktorij: /
+  izvor C: /dev/sda3 (ext4), putanja na FS-u: /, 25 unosa
+  [OK] view_files: nista sumnjivo.
+
+=== [view_files] unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4) ===
+  direktorij: /tmp
+  izvor C: /dev/sda3 (ext4), putanja na FS-u: /tmp, 18 unosa
+  [OK] view_files: nista sumnjivo.
+
+=== [view_files] unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4) ===
+  direktorij: /var/tmp
+  izvor C: /dev/sda3 (ext4), putanja na FS-u: /var/tmp, 10 unosa
+  [OK] view_files: nista sumnjivo.
+
+=== [view_files] unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4) ===
+  direktorij: /etc
+  izvor C: /dev/sda3 (ext4), putanja na FS-u: /etc, 262 unosa
+  [OK] view_files: nista sumnjivo.
+
+=== [view_files] unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4) ===
+  direktorij: /root
+  izvor C: /dev/sda3 (ext4), putanja na FS-u: /root, 4 unosa
+  [OK] view_files: nista sumnjivo.
+
+=== [view_files] unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4) ===
+  direktorij: /usr/bin
+  izvor C: /dev/sda3 (ext4), putanja na FS-u: /usr/bin, 1921 unosa
+  [OK] view_files: nista sumnjivo.
+
+=== [view_files] unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4) ===
+  direktorij: /dev
+  [INFO] (view_files) izvor C preskocen: /dev je na 'devtmpfs' (nije ext2/3/4) - vrijedi samo A<->B
+  [OK] view_files: nista sumnjivo.
+
+=== [view_files] unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4) ===
+  direktorij: /dev/shm
+  [INFO] (view_files) izvor C preskocen: /dev/shm je na 'tmpfs' (nije ext2/3/4) - vrijedi samo A<->B
+  [OK] view_files: nista sumnjivo.
+
+=== [ld_preload] userland perzistencija (/etc/ld.so.preload, LD_PRELOAD) ===
+  [OK] ld_preload: nista sumnjivo.
+
+=== [view_modules] skriveni kernel moduli (/proc/modules vs /sys/module, taint, kmsg) ===
+  [OK] view_modules: nista sumnjivo.
+
+=== [integrity] usporedba s baseline SHA-256 otiscima ===
+  nepromijenjeno: 27, izmijenjeno: 0, nedostaje: 0
+  [OK] integrity: nista sumnjivo.
+
+=== [chkrootkit] chkrootkit -q (potpisi rootkita, chkproc/lkm) ===
+  pokrecem /usr/sbin/chkrootkit (moze potrajati, najvise 900 s) - sirovi izlaz: results/clean/logs/chkrootkit.log
+  [WARN] (chkrootkit) WARNING: The following suspicious files and directories were found:
+  [WARN] (chkrootkit) /usr/lib/ruby/vendor_ruby/rubygems/ssl_certs/.document
+  [WARN] (chkrootkit) /usr/lib/ruby/vendor_ruby/rubygems/optparse/.document
+  [WARN] (chkrootkit) /usr/lib/ruby/vendor_ruby/rubygems/tsort/.document
+  [WARN] (chkrootkit) /usr/lib/python3/dist-packages/tldextract/.tld_set_snapshot
+  [WARN] (chkrootkit) /usr/lib/debug/.build-id
+  [WARN] (chkrootkit) /usr/lib/debug/.dwz
+  [WARN] (chkrootkit) /usr/lib/modules/6.14.0-37-generic/vdso/.build-id
+  [WARN] (chkrootkit) /usr/lib/libreoffice/share/.registry
+  [WARN] (chkrootkit) WARNING: Output from ifpromisc:
+  [WARN] (chkrootkit) enp0s3: PACKET SNIFFER(/usr/sbin/NetworkManager[719])
+
+=== [rkhunter] rkhunter --check (potpisi, svojstva datoteka, skriveni procesi) ===
+  pokrecem /usr/bin/rkhunter (moze potrajati, najvise 900 s) - sirovi izlaz: results/clean/logs/rkhunter.log

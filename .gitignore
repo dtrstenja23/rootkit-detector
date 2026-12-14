@@ -1,1 +1,7 @@
 /docs
+/Diamorphine
+/rkd
+*.o
+*.so
+rkd-baseline.txt
+
