@@ -1,7 +1,7 @@
 rkd 1.0 - rootkit detektor (unakrsni pogled + integritet + agregator) | projekt SIS
 
 === [view_proc] unakrsni pogled na procese (/proc vs brute-force kill) ===
-  provjereno PID-ova: 4194303, preskoceno niti: 339, prolaznih procesa: 0
+  provjereno PID-ova: 4194303, preskoceno niti: 310, prolaznih procesa: 0
   [OK] view_proc: nista sumnjivo.
 
 === [view_files] unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4) ===
@@ -55,7 +55,7 @@ rkd 1.0 - rootkit detektor (unakrsni pogled + integritet + agregator) | projekt 
   [OK] integrity: nista sumnjivo.
 
 === [chkrootkit] chkrootkit -q (potpisi rootkita, chkproc/lkm) ===
-  pokrecem /usr/sbin/chkrootkit (moze potrajati, najvise 900 s) - sirovi izlaz: results/clean/logs/chkrootkit.log
+  pokrecem /usr/sbin/chkrootkit (moze potrajati, najvise 1800 s) - sirovi izlaz: results/clean/logs/chkrootkit.log
   [WARN] (chkrootkit) WARNING: The following suspicious files and directories were found:
   [WARN] (chkrootkit) /usr/lib/ruby/vendor_ruby/rubygems/ssl_certs/.document
   [WARN] (chkrootkit) /usr/lib/ruby/vendor_ruby/rubygems/optparse/.document
@@ -66,7 +66,33 @@ rkd 1.0 - rootkit detektor (unakrsni pogled + integritet + agregator) | projekt 
   [WARN] (chkrootkit) /usr/lib/modules/6.14.0-37-generic/vdso/.build-id
   [WARN] (chkrootkit) /usr/lib/libreoffice/share/.registry
   [WARN] (chkrootkit) WARNING: Output from ifpromisc:
-  [WARN] (chkrootkit) enp0s3: PACKET SNIFFER(/usr/sbin/NetworkManager[719])
+  [WARN] (chkrootkit) enp0s3: PACKET SNIFFER(/usr/sbin/NetworkManager[717])
 
 === [rkhunter] rkhunter --check (potpisi, svojstva datoteka, skriveni procesi) ===
-  pokrecem /usr/bin/rkhunter (moze potrajati, najvise 900 s) - sirovi izlaz: results/clean/logs/rkhunter.log
+  pokrecem /usr/bin/rkhunter (moze potrajati, najvise 1800 s) - sirovi izlaz: results/clean/logs/rkhunter.log
+  [WARN] (rkhunter) The command '/usr/bin/lwp-request' has been replaced by a script: /usr/bin/lwp-request: Perl script text executable
+  [WARN] (rkhunter) The following suspicious (large) shared memory segments have been found: | Process: /usr/libexec/csd-background    PID: 1489    Owner: dado    Size: 32MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1662    Owner: dado    Size: 4.1MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1662    Owner: dado    Size: 4.1MB (configured size allowed: 1.0MB) | Process: /usr/bin/nemo-desktop    PID: 1717    Owner: dado    Size: 1.0MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1662    Owner: dado    Size: 3.8MB (configured size allowed: 1.0MB) | Process: /usr/libexec/gnome-terminal-server    PID: 2100    Owner: dado    Size: 4.0MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1662    Owner: dado    Size: 3.8MB (configured size allowed: 1.0MB)
+  [WARN] (rkhunter) Hidden file found: /etc/.resolv.conf.systemd-resolved.bak: ASCII text
+  [WARN] (rkhunter) Hidden file found: /etc/.updated: ASCII text
+
+=== [unhide] unhide sys procall (skriveni procesi) ===
+  pokrecem /usr/sbin/unhide (moze potrajati, najvise 1800 s) - sirovi izlaz: results/clean/logs/unhide.log
+  [OK] unhide: nista sumnjivo.
+
+--- Sazetak ---
+  scenarij: clean
+  ALERT nalaza: 0
+  WARN  nalaza: 15
+
+  izvor          status       ALERT   WARN
+  view_proc      izvrseno         0      0
+  view_files     izvrseno         0      0
+  ld_preload     izvrseno         0      0
+  view_modules   izvrseno         0      0
+  integrity      izvrseno         0      0
+  chkrootkit     izvrseno         0     11
+  rkhunter       izvrseno         0      4
+  unhide         izvrseno         0      0
+
+  Nema jakih pokazatelja skrivanja na razini korisnickog prostora.
+  JSON izvjestaj: results/clean/rkd.json

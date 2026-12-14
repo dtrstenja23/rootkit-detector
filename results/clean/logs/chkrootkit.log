@@ -9,5 +9,5 @@ WARNING: The following suspicious files and directories were found:
 /usr/lib/libreoffice/share/.registry
 
 WARNING: Output from ifpromisc:
-enp0s3: PACKET SNIFFER(/usr/sbin/NetworkManager[719])
+enp0s3: PACKET SNIFFER(/usr/sbin/NetworkManager[717])
 

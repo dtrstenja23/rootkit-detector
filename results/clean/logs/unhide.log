@@ -1,0 +1,34 @@
+Unhide 20211016
+Copyright © 2010-2021 Yago Jesus & Patrick Gouin
+License GPLv3+ : GNU GPL version 3 or later
+http://www.unhide-forensics.info
+
+NOTE : This version of unhide is for systems using Linux >= 2.6 
+
+Used options: 
+[*]Searching for Hidden processes through /proc stat scanning
+
+[*]Searching for Hidden processes through /proc chdir scanning
+
+[*]Searching for Hidden processes through /proc opendir scanning
+
+[*]Searching for Hidden thread through /proc/pid/task readdir scanning
+
+[*]Searching for Hidden processes through getpriority() scanning
+
+[*]Searching for Hidden processes through getpgid() scanning
+
+[*]Searching for Hidden processes through getsid() scanning
+
+[*]Searching for Hidden processes through sched_getaffinity() scanning
+
+[*]Searching for Hidden processes through sched_getparam() scanning
+
+[*]Searching for Hidden processes through sched_getscheduler() scanning
+
+[*]Searching for Hidden processes through sched_rr_get_interval() scanning
+
+[*]Searching for Hidden processes through kill(..,0) scanning
+
+[*]Searching for Hidden processes through  comparison of results of system calls
+

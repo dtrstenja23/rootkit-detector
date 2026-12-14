@@ -1,0 +1,150 @@
+{
+  "tool": "rkd",
+  "version": "1.0",
+  "label": "clean",
+  "timestamp": "2026-12-14T13:38:04Z",
+  "hostname": "dado-VirtualBox",
+  "kernel": "6.14.0-37-generic",
+  "summary": {
+    "alerts": 0,
+    "warns": 15,
+    "by_source": [
+      {"source": "view_proc", "status": "izvrseno", "alerts": 0, "warns": 0, "infos": 0},
+      {"source": "view_files", "status": "izvrseno", "alerts": 0, "warns": 0, "infos": 2},
+      {"source": "ld_preload", "status": "izvrseno", "alerts": 0, "warns": 0, "infos": 0},
+      {"source": "view_modules", "status": "izvrseno", "alerts": 0, "warns": 0, "infos": 0},
+      {"source": "integrity", "status": "izvrseno", "alerts": 0, "warns": 0, "infos": 0},
+      {"source": "chkrootkit", "status": "izvrseno", "alerts": 0, "warns": 11, "infos": 0},
+      {"source": "rkhunter", "status": "izvrseno", "alerts": 0, "warns": 4, "infos": 0},
+      {"source": "unhide", "status": "izvrseno", "alerts": 0, "warns": 0, "infos": 0}
+    ]
+  },
+  "sections": [
+    {
+      "source": "view_proc",
+      "description": "unakrsni pogled na procese (/proc vs brute-force kill)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 1,
+      "findings": [
+        {"severity": "INFO", "message": "izvor C preskocen: /dev je na 'devtmpfs' (nije ext2/3/4) - vrijedi samo A<->B"}
+      ]
+    },
+    {
+      "source": "view_files",
+      "description": "unakrsni pogled na datoteke (readdir / getdents64 / sirovi ext4)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 1,
+      "findings": [
+        {"severity": "INFO", "message": "izvor C preskocen: /dev/shm je na 'tmpfs' (nije ext2/3/4) - vrijedi samo A<->B"}
+      ]
+    },
+    {
+      "source": "ld_preload",
+      "description": "userland perzistencija (/etc/ld.so.preload, LD_PRELOAD)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "view_modules",
+      "description": "skriveni kernel moduli (/proc/modules vs /sys/module, taint, kmsg)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "integrity",
+      "description": "usporedba s baseline SHA-256 otiscima",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    },
+    {
+      "source": "chkrootkit",
+      "description": "chkrootkit -q (potpisi rootkita, chkproc/lkm)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 11, "infos": 0,
+      "findings": [
+        {"severity": "WARN", "message": "WARNING: The following suspicious files and directories were found:"},
+        {"severity": "WARN", "message": "/usr/lib/ruby/vendor_ruby/rubygems/ssl_certs/.document"},
+        {"severity": "WARN", "message": "/usr/lib/ruby/vendor_ruby/rubygems/optparse/.document"},
+        {"severity": "WARN", "message": "/usr/lib/ruby/vendor_ruby/rubygems/tsort/.document"},
+        {"severity": "WARN", "message": "/usr/lib/python3/dist-packages/tldextract/.tld_set_snapshot"},
+        {"severity": "WARN", "message": "/usr/lib/debug/.build-id"},
+        {"severity": "WARN", "message": "/usr/lib/debug/.dwz"},
+        {"severity": "WARN", "message": "/usr/lib/modules/6.14.0-37-generic/vdso/.build-id"},
+        {"severity": "WARN", "message": "/usr/lib/libreoffice/share/.registry"},
+        {"severity": "WARN", "message": "WARNING: Output from ifpromisc:"},
+        {"severity": "WARN", "message": "enp0s3: PACKET SNIFFER(/usr/sbin/NetworkManager[717])"}
+      ]
+    },
+    {
+      "source": "rkhunter",
+      "description": "rkhunter --check (potpisi, svojstva datoteka, skriveni procesi)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 4, "infos": 0,
+      "findings": [
+        {"severity": "WARN", "message": "The command '/usr/bin/lwp-request' has been replaced by a script: /usr/bin/lwp-request: Perl script text executable"},
+        {"severity": "WARN", "message": "The following suspicious (large) shared memory segments have been found: | Process: /usr/libexec/csd-background    PID: 1489    Owner: dado    Size: 32MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1662    Owner: dado    Size: 4.1MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1662    Owner: dado    Size: 4.1MB (configured size allowed: 1.0MB) | Process: /usr/bin/nemo-desktop    PID: 1717    Owner: dado    Size: 1.0MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1662    Owner: dado    Size: 3.8MB (configured size allowed: 1.0MB) | Process: /usr/libexec/gnome-terminal-server    PID: 2100    Owner: dado    Size: 4.0MB (configured size allowed: 1.0MB) | Process: /usr/bin/cinnamon    PID: 1662    Owner: dado    Size: 3.8MB (configured size allowed: 1.0MB)"},
+        {"severity": "WARN", "message": "Hidden file found: /etc/.resolv.conf.systemd-resolved.bak: ASCII text"},
+        {"severity": "WARN", "message": "Hidden file found: /etc/.updated: ASCII text"}
+      ]
+    },
+    {
+      "source": "unhide",
+      "description": "unhide sys procall (skriveni procesi)",
+      "status": "izvrseno",
+      "alerts": 0, "warns": 0, "infos": 0,
+      "findings": []
+    }
+  ]
+}
