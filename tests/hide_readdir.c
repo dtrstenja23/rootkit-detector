@@ -1,4 +1,4 @@
-/* Testni LD_PRELOAD hook: skriva imena "rkd_hidden_*" iz readdir(). Vidi README. */
+/* Testni LD_PRELOAD hook: skriva imena "rkd_hidden_*" iz readdir(). */
 #define _GNU_SOURCE
 #include <dirent.h>
 #include <dlfcn.h>

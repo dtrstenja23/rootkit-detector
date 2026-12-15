@@ -2,7 +2,7 @@
 # sudo ./scripts/eval_run.sh <oznaka> [rkd scan opcije]  ->  results/<oznaka>/
 set -u
 
-label=${1:?uporaba: sudo ./scripts/eval_run.sh <clean|diamorphine|vlastiti|...> [rkd opcije]}
+label=${1:?uporaba: sudo ./scripts/eval_run.sh <clean|diamorphine|vlastiti_rootkit|...> [rkd opcije]}
 shift
 
 cd "$(dirname "$0")/.." || exit 2

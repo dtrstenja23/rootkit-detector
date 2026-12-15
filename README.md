@@ -3,7 +3,7 @@
 Detekcija rootkita na Linuxu: **unakrsni pogled** (isti podatak preko visoke i
 niske razine — nepodudarnost = sumnja), **provjera integriteta** binarki i
 **agregator** za chkrootkit, rkhunter i unhide.
-Platforma: Linux Mint 21.3, kernel 5.15, ext4. Pokretati **samo u izoliranoj VM-i**.
+Testirano na: Linux Mint 22 (baza Ubuntu 24.04), kernel 6.14, ext4, VirtualBox. Pokretati **samo u izoliranoj VM-i**.
 
 ## Build
 
@@ -58,16 +58,19 @@ Napomene za izvještaj:
   `rmmod`-om, pa je to WARN. ALERT je samo ako se slažu oba izvora.
 - Agregator razvrstava nalaze heuristički; mjerodavan je sirovi log
   u `<logdir>/<alat>.log`.
+- rkhunter se pokreće s `--disable possible_rkt_strings` jer je taj test
+  srušio VM (kernel 6.14, VirtualBox).
+- Pod LD_PRELOAD rootkitom `unhide` i chkrootkit uspoređuju i s izlazom `ps`-a;
+  ako hook sruši `ps`, gotovo svi procesi izgledaju skriveno (lažni ALERT-i).
 - Ono što user-space alat ne vidi pokriva Volatility 3
   (`linux.hidden_modules`, `linux.check_syscall`, `linux.psscan`).
 
 ## Evaluacija
 
 ```bash
-chmod +x scripts/eval_run.sh
 sudo ./scripts/eval_run.sh clean          # -> results/clean/
 sudo ./scripts/eval_run.sh diamorphine
-sudo ./scripts/eval_run.sh vlastiti
+sudo ./scripts/eval_run.sh vlastiti_rootkit
 ```
 
 Svaki `results/<oznaka>/` sadrži sljedeće datoteke:
